@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreAspirasiRequest;
+use App\Http\Requests\StoreContactMessageRequest;
 use App\Models\Aspirasi;
 use App\Models\Berita;
+use App\Models\ContactMessage;
 use App\Models\Dokumen;
 use App\Models\Dokumentasi;
 use App\Models\KalenderKegiatan;
@@ -61,17 +63,21 @@ class PublicController extends Controller
         $search = $request->query('q');
 
         $ormawas = Ormawa::query()
-            ->where('status', true)
-            ->when($jenis, fn ($query) => $query->where('jenis_ormawa', $jenis))
+            ->where('is_active', true)
+            ->when($jenis, fn ($query) => $query->where(function ($query) use ($jenis): void {
+                $query->where('type', $jenis)->orWhere('jenis_ormawa', $jenis);
+            }))
             ->when($search, function ($query) use ($search): void {
                 $query->where(function ($query) use ($search): void {
-                    $query->where('nama', 'like', "%{$search}%")
+                    $query->where('name', 'like', "%{$search}%")
+                        ->orWhere('nama', 'like', "%{$search}%")
+                        ->orWhere('type', 'like', "%{$search}%")
                         ->orWhere('jenis_ormawa', 'like', "%{$search}%")
                         ->orWhere('program_studi', 'like', "%{$search}%");
                 });
             })
-            ->orderBy('jenis_ormawa')
-            ->orderBy('nama')
+            ->orderBy('type')
+            ->orderBy('name')
             ->get();
 
         return view('public.ormawa', compact('ormawas', 'jenis', 'search'));
@@ -80,9 +86,22 @@ class PublicController extends Controller
     public function detailOrmawa(string $slug): View
     {
         $ormawa = Ormawa::with([
-            'pengurus' => fn ($query) => $query->where('status', true)->orderByRaw("FIELD(jabatan, 'Ketua', 'Wakil Ketua', 'Sekretaris', 'Bendahara')")->orderBy('nama'),
+            'pengurus' => fn ($query) => $query->where('status', true)
+                ->orderByRaw("CASE jabatan WHEN 'Ketua' THEN 1 WHEN 'Wakil Ketua' THEN 2 WHEN 'Sekretaris' THEN 3 WHEN 'Bendahara' THEN 4 ELSE 5 END")
+                ->orderBy('nama'),
             'programKerjas' => fn ($query) => $query->whereIn('status', ['Disetujui', 'Berjalan', 'Selesai'])->latest('tanggal_mulai'),
-        ])->where('slug', $slug)->firstOrFail();
+            'members' => fn ($query) => $query->where('is_active', true)->whereNull('division_id')->orderBy('sort_order')->orderBy('name'),
+            'divisions' => fn ($query) => $query->where('is_active', true)
+                ->with([
+                    'members' => fn ($query) => $query->where('is_active', true)->orderBy('sort_order')->orderBy('name'),
+                    'programs' => fn ($query) => $query->where('is_featured', true)->orderBy('name'),
+                ])
+                ->orderBy('sort_order')
+                ->orderBy('name'),
+            'programs' => fn ($query) => $query->where('is_featured', true)
+                ->orderByRaw("CASE status WHEN 'ongoing' THEN 1 WHEN 'planned' THEN 2 WHEN 'completed' THEN 3 WHEN 'cancelled' THEN 4 ELSE 5 END")
+                ->orderBy('name'),
+        ])->where('slug', $slug)->where('is_active', true)->firstOrFail();
 
         return view('public.ormawa-detail', compact('ormawa'));
     }
@@ -196,16 +215,21 @@ class PublicController extends Controller
         return view('public.kontak');
     }
 
-    public function storeKontak(Request $request): RedirectResponse
+    public function storeKontak(StoreContactMessageRequest $request): RedirectResponse
     {
-        $request->validate([
-            'nama' => ['required', 'string', 'max:150'],
-            'email' => ['required', 'email', 'max:150'],
-            'subjek' => ['required', 'string', 'max:200'],
-            'pesan' => ['required', 'string', 'min:10'],
+        $validated = $request->validated();
+
+        ContactMessage::create([
+            'name' => $validated['nama'],
+            'email' => $validated['email'],
+            'subject' => $validated['subjek'],
+            'message' => $validated['pesan'],
+            'ip_address' => $request->ip(),
+            'user_agent' => substr((string) $request->userAgent(), 0, 1000),
+            'status' => 'unread',
         ]);
 
-        return back()->with('success', 'Pesan berhasil disiapkan untuk demo lokal. Integrasi email dapat diaktifkan saat deployment.');
+        return back()->with('success', 'Pesan berhasil dikirim. Terima kasih sudah menghubungi pengelola SIM ORMAWA.');
     }
 
     public static function publicFileUrl(?string $path): ?string
@@ -214,6 +238,6 @@ class PublicController extends Controller
             return null;
         }
 
-        return Storage::disk('public')->exists($path) ? asset('storage/' . $path) : null;
+        return Storage::disk('public')->exists($path) ? asset('storage/'.$path) : null;
     }
 }

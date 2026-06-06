@@ -7,7 +7,7 @@
         <div class="mx-auto max-w-7xl px-4 py-14 lg:px-6 lg:py-16">
             <span class="inline-flex rounded-full bg-primary-50 px-4 py-2 text-sm font-black text-primary-700 ring-1 ring-primary-100">Kontak</span>
             <h1 class="mt-5 max-w-4xl text-4xl font-black tracking-tight text-navy sm:text-5xl">Hubungi pengelola SIM ORMAWA.</h1>
-            <p class="mt-5 max-w-3xl text-base leading-8 text-slate-600 sm:text-lg">Gunakan halaman ini untuk menyampaikan pertanyaan umum terkait portal public dan dashboard organisasi mahasiswa.</p>
+            <p class="mt-5 max-w-3xl text-base leading-8 text-slate-600 sm:text-lg">Gunakan halaman ini untuk menyampaikan pertanyaan umum terkait layanan informasi dan administrasi organisasi mahasiswa.</p>
         </div>
     </section>
 
@@ -34,12 +34,12 @@
                 <div class="mt-5 rounded-2xl bg-red-50 p-4 text-sm font-bold text-red-700">Periksa kembali isian formulir.</div>
             @endif
             <div class="mt-6 grid gap-4 md:grid-cols-2">
-                <input name="nama" value="{{ old('nama') }}" required placeholder="Nama" class="rounded-2xl border border-slate-200 px-4 py-3">
-                <input type="email" name="email" value="{{ old('email') }}" required placeholder="Email" class="rounded-2xl border border-slate-200 px-4 py-3">
+                <input name="nama" dusk="contact-name" value="{{ old('nama') }}" required placeholder="Nama" class="rounded-2xl border border-slate-200 px-4 py-3">
+                <input type="email" name="email" dusk="contact-email" value="{{ old('email') }}" required placeholder="Email" class="rounded-2xl border border-slate-200 px-4 py-3">
             </div>
-            <input name="subjek" value="{{ old('subjek') }}" required placeholder="Subjek" class="mt-4 w-full rounded-2xl border border-slate-200 px-4 py-3">
-            <textarea name="pesan" rows="6" required placeholder="Pesan" class="mt-4 w-full rounded-2xl border border-slate-200 px-4 py-3">{{ old('pesan') }}</textarea>
-            <button class="mt-5 w-full rounded-2xl bg-[#0069d9] px-6 py-4 font-black text-white shadow-glow">Kirim Pesan</button>
+            <input name="subjek" dusk="contact-subject" value="{{ old('subjek') }}" required placeholder="Subjek" class="mt-4 w-full rounded-2xl border border-slate-200 px-4 py-3">
+            <textarea name="pesan" dusk="contact-message" rows="6" required placeholder="Pesan" class="mt-4 w-full rounded-2xl border border-slate-200 px-4 py-3">{{ old('pesan') }}</textarea>
+            <button dusk="contact-submit" class="mt-5 w-full rounded-2xl bg-[#0069d9] px-6 py-4 font-black text-white shadow-glow">Kirim Pesan</button>
         </form>
     </section>
 @endsection
