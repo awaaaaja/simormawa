@@ -4,18 +4,29 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Spatie\Permission\Traits\HasRoles;
 
-#[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable
+class User extends Authenticatable implements FilamentUser
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, HasRoles, Notifiable;
+
+    protected $fillable = [
+        'ormawa_id',
+        'name',
+        'email',
+        'password',
+        'status',
+        'last_login_at',
+    ];
 
     /**
      * Get the attributes that should be cast.
@@ -27,6 +38,54 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'status' => 'boolean',
+            'last_login_at' => 'datetime',
         ];
+    }
+
+    public function ormawa(): BelongsTo
+    {
+        return $this->belongsTo(Ormawa::class);
+    }
+
+    public function isSuperAdmin(): bool
+    {
+        return $this->hasRole('super_admin');
+    }
+
+    public function isAdminKemahasiswaan(): bool
+    {
+        return $this->hasRole('kemahasiswaan');
+    }
+
+    public function isAdminMpm(): bool
+    {
+        return $this->hasRole('mpm');
+    }
+
+    public function isAdminBem(): bool
+    {
+        return $this->hasRole('bem');
+    }
+
+    public function isAdminOrmawa(): bool
+    {
+        return $this->hasRole('admin_ormawa');
+    }
+
+    public function isReviewer(): bool
+    {
+        return $this->hasAnyRole(['super_admin', 'kemahasiswaan', 'mpm']);
+    }
+
+    public function canManageAllOrmawa(): bool
+    {
+        return $this->hasAnyRole(['super_admin', 'kemahasiswaan', 'mpm']);
+    }
+
+    public function canAccessPanel(Panel $panel): bool
+    {
+        return (bool) $this->status
+            && $this->hasAnyRole(['super_admin', 'kemahasiswaan', 'mpm', 'bem', 'admin_ormawa']);
     }
 }

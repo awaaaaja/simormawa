@@ -1,0 +1,13 @@
+:root {
+    --color-primary-50: 238 247 255;
+    --color-primary-100: 217 237 255;
+    --color-primary-500: 11 128 255;
+    --color-primary-600: 0 105 217;
+    --color-primary-700: 0 85 179;
+    --color-primary-900: 6 43 85;
+}
+
+.fi-sidebar,
+.fi-topbar {
+    --fi-color-primary-600: rgb(0 105 217);
+}
