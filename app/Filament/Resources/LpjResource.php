@@ -191,7 +191,7 @@ class LpjResource extends Resource
 
     protected static function editAllRoles(): array
     {
-        return ['super_admin', 'kemahasiswaan', 'mpm'];
+        return ['super_admin', 'kemahasiswaan', 'lkpka', 'mpm'];
     }
 
     public static function getPages(): array

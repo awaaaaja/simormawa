@@ -7,7 +7,7 @@
         <div class="mx-auto max-w-7xl px-4 py-14 lg:px-6 lg:py-16">
             <span class="inline-flex rounded-full bg-primary-50 px-4 py-2 text-sm font-black text-primary-700 ring-1 ring-primary-100">Profil KM</span>
             <h1 class="mt-5 max-w-4xl text-4xl font-black tracking-tight text-navy sm:text-5xl">Keluarga Mahasiswa Universitas Adzkia</h1>
-            <p class="mt-5 max-w-3xl text-base leading-8 text-slate-600 sm:text-lg">Wadah kolektif mahasiswa untuk membangun organisasi, menyalurkan aspirasi, dan mengembangkan kegiatan kampus yang tertib serta berdampak.</p>
+            <p class="mt-5 max-w-3xl text-base leading-8 text-slate-600 sm:text-lg">Wadah bagi mahasiswa untuk berorganisasi, menyalurkan aspirasi, mengembangkan potensi, dan berkontribusi dalam kegiatan kampus.</p>
         </div>
     </section>
 
@@ -15,16 +15,16 @@
         <div class="lg:col-span-2">
             <div class="public-card p-6 sm:p-8">
                 <h2 class="text-2xl font-black text-navy">Tentang KM Universitas Adzkia</h2>
-                <p class="mt-4 leading-8 text-slate-600">Keluarga Mahasiswa Universitas Adzkia adalah ruang koordinasi organisasi mahasiswa yang mendukung pengembangan kepemimpinan, kreativitas, advokasi, dan kolaborasi lintas program studi.</p>
-                <p class="mt-4 leading-8 text-slate-600">SIM ORMAWA dibuat agar data kelembagaan, program kerja, dokumen, berita, dan aspirasi mahasiswa tersimpan rapi serta dapat diakses sesuai kebutuhan.</p>
+                <p class="mt-4 leading-8 text-slate-600">Keluarga Mahasiswa Universitas Adzkia merupakan ruang koordinasi organisasi mahasiswa yang mendukung pengembangan kepemimpinan, kreativitas, advokasi, kolaborasi, dan partisipasi aktif mahasiswa.</p>
+                <p class="mt-4 leading-8 text-slate-600">Melalui SIM ORMAWA, data kelembagaan, program kerja, dokumen, berita, dan aspirasi mahasiswa dapat dikelola lebih tertib serta diakses dengan lebih mudah.</p>
                 <div class="mt-8 grid gap-4 sm:grid-cols-2">
                     <div class="rounded-2xl bg-primary-50 p-5">
                         <h3 class="font-black text-navy">Visi</h3>
-                        <p class="mt-2 leading-7 text-slate-600">Menjadi wadah mahasiswa yang aktif, kolaboratif, kritis, berintegritas, dan berdampak.</p>
+                        <p class="mt-2 leading-7 text-slate-600">Menjadi wadah mahasiswa yang aktif, kritis, kolaboratif, berintegritas, dan memberi dampak positif bagi lingkungan kampus.</p>
                     </div>
                     <div class="rounded-2xl bg-slate-50 p-5">
                         <h3 class="font-black text-navy">Misi</h3>
-                        <p class="mt-2 leading-7 text-slate-600">Menguatkan tata kelola organisasi, partisipasi mahasiswa, dan kegiatan yang edukatif serta produktif.</p>
+                        <p class="mt-2 leading-7 text-slate-600">Mendorong tata kelola organisasi yang tertib, meningkatkan partisipasi mahasiswa, serta menghadirkan kegiatan yang edukatif, produktif, dan bermanfaat.</p>
                     </div>
                 </div>
             </div>

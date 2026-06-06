@@ -128,12 +128,12 @@ class DokumenResource extends Resource
 
     protected static function createRoles(): array
     {
-        return ['super_admin', 'kemahasiswaan', 'mpm', 'admin_ormawa'];
+        return ['super_admin', 'kemahasiswaan', 'lkpka', 'mpm', 'admin_ormawa'];
     }
 
     protected static function editAllRoles(): array
     {
-        return ['super_admin', 'kemahasiswaan', 'mpm'];
+        return ['super_admin', 'kemahasiswaan', 'lkpka', 'mpm'];
     }
 
     public static function getPages(): array

@@ -81,16 +81,30 @@ class OrmawaSeedeer extends Seeder
         ];
 
         foreach ($items as $item) {
-            Ormawa::create([
-                ...$item,
-                'fakultas' => null,
-                'program_studi' => $item['program_studi'] ?? null,
-                'kontak' => '0812-0000-' . str_pad((string) random_int(1000, 9999), 4, '0', STR_PAD_LEFT),
-                'email' => str($item['nama'])->slug('.') . '@simormawa.test',
-                'instagram' => '@' . str($item['nama'])->slug(''),
-                'periode' => '2025/2026',
-                'status' => true,
-            ]);
+            Ormawa::updateOrCreate(
+                ['nama' => $item['nama']],
+                [
+                    ...$item,
+                    'fakultas' => null,
+                    'program_studi' => $item['program_studi'] ?? null,
+                    'kontak' => '0812-0000-'.str_pad((string) random_int(1000, 9999), 4, '0', STR_PAD_LEFT),
+                    'email' => str($item['nama'])->slug('.').'@simormawa.test',
+                    'instagram' => '@'.str($item['nama'])->slug(''),
+                    'periode' => '2025/2026',
+                    'status' => true,
+                    'name' => $item['nama'],
+                    'type' => $item['jenis_ormawa'],
+                    'short_description' => $item['deskripsi'],
+                    'description' => $item['deskripsi'],
+                    'vision' => $item['visi'],
+                    'mission' => $item['misi'],
+                    'objectives' => 'Membangun organisasi yang tertib, inklusif, kolaboratif, dan memberi dampak nyata bagi mahasiswa.',
+                    'address' => 'Universitas Adzkia, Padang, Sumatera Barat',
+                    'phone' => '0812-0000-'.str_pad((string) random_int(1000, 9999), 4, '0', STR_PAD_LEFT),
+                    'website' => 'https://simormawa.test/ormawa/'.str($item['nama'])->slug(),
+                    'is_active' => true,
+                ],
+            );
         }
 
         User::where('email', 'bem@simormawa.test')
@@ -101,5 +115,11 @@ class OrmawaSeedeer extends Seeder
 
         User::where('email', 'ukm@simormawa.test')
             ->update(['ormawa_id' => Ormawa::where('nama', 'UKM Seni')->value('id')]);
+
+        User::where('email', 'admin_bem_ormawa@simormawa.test')
+            ->update(['ormawa_id' => Ormawa::where('nama', 'BEM Universitas Adzkia')->value('id')]);
+
+        User::where('email', 'admin_mpm_ormawa@simormawa.test')
+            ->update(['ormawa_id' => Ormawa::where('nama', 'MPM Universitas Adzkia')->value('id')]);
     }
 }

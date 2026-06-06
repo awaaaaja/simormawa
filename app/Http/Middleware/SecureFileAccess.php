@@ -31,7 +31,7 @@ class SecureFileAccess
 
         abort_unless($record, 404);
 
-        $isReviewer = $user->hasAnyRole(['super_admin', 'kemahasiswaan', 'mpm']);
+        $isReviewer = $user->hasAnyRole(['super_admin', 'kemahasiswaan', 'lkpka', 'mpm']);
         $ownsOrmawa = $user->isAdminOrmawa() && (int) $user->ormawa_id === (int) $record->ormawa_id;
 
         abort_unless($isReviewer || $ownsOrmawa, 403);

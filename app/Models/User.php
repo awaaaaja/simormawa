@@ -55,7 +55,12 @@ class User extends Authenticatable implements FilamentUser
 
     public function isAdminKemahasiswaan(): bool
     {
-        return $this->hasRole('kemahasiswaan');
+        return $this->hasAnyRole(['kemahasiswaan', 'lkpka']);
+    }
+
+    public function isAdminLkpka(): bool
+    {
+        return $this->hasRole('lkpka');
     }
 
     public function isAdminMpm(): bool
@@ -75,17 +80,17 @@ class User extends Authenticatable implements FilamentUser
 
     public function isReviewer(): bool
     {
-        return $this->hasAnyRole(['super_admin', 'kemahasiswaan', 'mpm']);
+        return $this->hasAnyRole(['super_admin', 'kemahasiswaan', 'lkpka', 'mpm']);
     }
 
     public function canManageAllOrmawa(): bool
     {
-        return $this->hasAnyRole(['super_admin', 'kemahasiswaan', 'mpm']);
+        return $this->hasAnyRole(['super_admin', 'kemahasiswaan', 'lkpka', 'mpm']);
     }
 
     public function canAccessPanel(Panel $panel): bool
     {
         return (bool) $this->status
-            && $this->hasAnyRole(['super_admin', 'kemahasiswaan', 'mpm', 'bem', 'admin_ormawa']);
+            && $this->hasAnyRole(['super_admin', 'kemahasiswaan', 'lkpka', 'mpm', 'bem', 'admin_ormawa']);
     }
 }

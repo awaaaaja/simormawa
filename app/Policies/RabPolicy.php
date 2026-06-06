@@ -9,7 +9,7 @@ class RabPolicy
 {
     public function viewAny(User $user): bool
     {
-        return $user->hasAnyRole(['super_admin', 'kemahasiswaan', 'mpm', 'bem', 'admin_ormawa']);
+        return $user->hasAnyRole(['super_admin', 'kemahasiswaan', 'lkpka', 'mpm', 'bem', 'admin_ormawa']);
     }
 
     public function view(User $user, Rab $rab): bool

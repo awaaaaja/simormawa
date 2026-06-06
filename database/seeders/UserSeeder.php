@@ -11,11 +11,15 @@ class UserSeeder extends Seeder
     {
         $users = [
             ['name' => 'Super Admin', 'email' => 'superadmin@simormawa.test', 'role' => 'super_admin'],
+            ['name' => 'Super Admin Utama', 'email' => 'admin@simormawa.test', 'role' => 'super_admin'],
             ['name' => 'Admin Kemahasiswaan', 'email' => 'kemahasiswaan@simormawa.test', 'role' => 'kemahasiswaan'],
+            ['name' => 'Admin LKPKA', 'email' => 'lkpka@simormawa.test', 'role' => 'lkpka'],
             ['name' => 'Admin MPM', 'email' => 'mpm@simormawa.test', 'role' => 'mpm'],
             ['name' => 'Admin BEM', 'email' => 'bem@simormawa.test', 'role' => 'bem'],
             ['name' => 'Admin HIMA Informatika', 'email' => 'hima@simormawa.test', 'role' => 'admin_ormawa'],
             ['name' => 'Admin UKM Seni', 'email' => 'ukm@simormawa.test', 'role' => 'admin_ormawa'],
+            ['name' => 'Admin Struktur BEM', 'email' => 'admin_bem_ormawa@simormawa.test', 'role' => 'admin_ormawa'],
+            ['name' => 'Admin Struktur MPM', 'email' => 'admin_mpm_ormawa@simormawa.test', 'role' => 'admin_ormawa'],
         ];
 
         foreach ($users as $data) {

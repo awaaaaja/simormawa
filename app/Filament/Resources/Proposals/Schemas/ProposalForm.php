@@ -7,8 +7,8 @@ use App\Models\ProgramKerja;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
 class ProposalForm
@@ -24,7 +24,7 @@ class ProposalForm
                         ->with('ormawa')
                         ->get()
                         ->mapWithKeys(fn (ProgramKerja $programKerja): array => [
-                            $programKerja->id => $programKerja->nama_program . ' - ' . ($programKerja->ormawa?->nama ?? 'ORMAWA'),
+                            $programKerja->id => $programKerja->nama_program.' - '.($programKerja->ormawa?->nama ?? 'ORMAWA'),
                         ])
                         ->all())
                     ->searchable()
@@ -89,8 +89,8 @@ class ProposalForm
                         'Dibatalkan' => 'Dibatalkan',
                     ])
                     ->default('Draft')
-                    ->disabled(fn (): bool => ! auth()->user()?->hasAnyRole(['super_admin', 'kemahasiswaan', 'mpm']))
-                    ->dehydrated(fn (): bool => auth()->user()?->hasAnyRole(['super_admin', 'kemahasiswaan', 'mpm']))
+                    ->disabled(fn (): bool => ! auth()->user()?->hasAnyRole(['super_admin', 'kemahasiswaan', 'lkpka', 'mpm']))
+                    ->dehydrated(fn (): bool => auth()->user()?->hasAnyRole(['super_admin', 'kemahasiswaan', 'lkpka', 'mpm']))
                     ->required(),
                 TextInput::make('dana_disetujui')
                     ->label('Dana Disetujui')
@@ -105,8 +105,8 @@ class ProposalForm
                     ->dehydrated(false),
                 Textarea::make('catatan_reviewer')
                     ->label('Catatan Reviewer')
-                    ->disabled(fn (): bool => ! auth()->user()?->hasAnyRole(['super_admin', 'kemahasiswaan', 'mpm']))
-                    ->dehydrated(fn (): bool => auth()->user()?->hasAnyRole(['super_admin', 'kemahasiswaan', 'mpm']))
+                    ->disabled(fn (): bool => ! auth()->user()?->hasAnyRole(['super_admin', 'kemahasiswaan', 'lkpka', 'mpm']))
+                    ->dehydrated(fn (): bool => auth()->user()?->hasAnyRole(['super_admin', 'kemahasiswaan', 'lkpka', 'mpm']))
                     ->columnSpanFull(),
             ]);
     }

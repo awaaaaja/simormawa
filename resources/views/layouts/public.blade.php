@@ -5,13 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'SIM ORMAWA KM Universitas Adzkia')</title>
-    <meta name="description" content="@yield('description', 'Portal public SIM ORMAWA KM Universitas Adzkia untuk profil ORMAWA, berita, kalender, aspirasi, arsip, dan galeri.')">
+    <meta name="description" content="@yield('description', 'Portal informasi SIM ORMAWA KM Universitas Adzkia untuk profil ORMAWA, berita, kalender, aspirasi, arsip, dan galeri.')">
+    <link rel="icon" href="{{ asset('assets/brand/km-adzkia/favicon.ico') }}" sizes="any">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/brand/km-adzkia/icon-16.png') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/brand/km-adzkia/icon-32.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('assets/brand/km-adzkia/icon-180.png') }}">
+    <link rel="manifest" href="{{ asset('site.webmanifest') }}">
+    <meta name="theme-color" content="#002b5b">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-soft text-slate-800 antialiased">
     <div class="hidden bg-navy text-white lg:block">
         <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-2 text-xs">
-            <p>Portal Public SIM ORMAWA KM Universitas Adzkia</p>
+            <p>Portal Informasi SIM ORMAWA KM Universitas Adzkia</p>
             <div class="flex items-center gap-5 text-slate-300">
                 <span>simormawa@adzkia.ac.id</span>
                 <span>Padang, Sumatera Barat</span>
@@ -22,8 +28,9 @@
     <header class="glass-nav sticky top-0 z-50 border-b border-white/70">
         <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 lg:px-6">
             <a href="{{ route('beranda') }}" class="flex items-center gap-3">
-                <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-600 text-lg font-black text-white shadow-glow">KM</span>
-                <span>
+                <img src="{{ asset('assets/brand/km-adzkia/logo-emblem.png') }}" alt="Logo KM Universitas Adzkia" class="h-11 w-11 rounded-2xl object-contain shadow-glow lg:hidden">
+                <img src="{{ asset('assets/brand/km-adzkia/logo-horizontal-transparent.png') }}" alt="Logo KM Universitas Adzkia" class="hidden h-11 w-auto max-w-[190px] object-contain lg:block">
+                <span class="lg:hidden">
                     <span class="block text-sm font-black leading-tight text-navy sm:text-base">SIM ORMAWA</span>
                     <span class="block text-xs font-medium text-slate-500">KM Universitas Adzkia</span>
                 </span>
@@ -86,8 +93,8 @@
         <div class="mx-auto flex max-w-7xl flex-col gap-6 rounded-3xl border border-white/10 bg-white/5 p-6 shadow-soft md:flex-row md:items-center md:justify-between md:p-8">
             <div>
                 <p class="text-sm font-black uppercase tracking-wider text-primary-100">Dashboard Internal</p>
-                <h2 class="mt-2 text-3xl font-black">Kelola Proposal, RAB, LPJ, dan Laporan dari Filament</h2>
-                <p class="mt-3 max-w-2xl leading-7 text-slate-300">Akses ini khusus pengelola internal ORMAWA, MPM, BEM, dan Kemahasiswaan.</p>
+                <h2 class="mt-2 text-3xl font-black">Kelola administrasi ORMAWA melalui dashboard internal.</h2>
+                <p class="mt-3 max-w-2xl leading-7 text-slate-300">Akses ini digunakan oleh pengelola ORMAWA, BEM, MPM, dan Kemahasiswaan untuk mengelola proposal, RAB, LPJ, laporan kegiatan, dan dokumen organisasi.</p>
             </div>
             <a href="/admin" class="w-full rounded-2xl bg-[#0069d9] px-6 py-4 text-center font-black text-white shadow-glow transition hover:bg-primary-700 md:w-auto">Masuk Dashboard</a>
         </div>
@@ -97,13 +104,13 @@
         <div class="mx-auto grid max-w-7xl gap-8 md:grid-cols-4">
             <div>
                 <div class="flex items-center gap-3">
-                    <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-600 text-lg font-black text-white">KM</span>
+                    <img src="{{ asset('assets/brand/km-adzkia/logo-emblem.png') }}" alt="Logo KM Universitas Adzkia" class="h-12 w-12 rounded-2xl object-contain">
                     <div>
-                        <p class="font-black text-navy">SIM ORMAWA</p>
-                        <p class="text-xs text-slate-500">KM Universitas Adzkia</p>
+                        <p class="font-black text-navy">KM Universitas Adzkia</p>
+                        <p class="text-xs text-slate-500">SIM ORMAWA</p>
                     </div>
                 </div>
-                <p class="mt-4 text-sm leading-7 text-slate-600">Portal public informasi organisasi mahasiswa yang rapi, transparan, dan mudah diakses.</p>
+                <p class="mt-4 text-sm leading-7 text-slate-600">Keluarga Mahasiswa Universitas Adzkia menjadi wadah koordinasi, aspirasi, dan pengembangan organisasi kemahasiswaan di lingkungan Universitas Adzkia.</p>
             </div>
             <div>
                 <h3 class="font-black text-navy">Menu</h3>
@@ -118,7 +125,7 @@
                 <h3 class="font-black text-navy">Layanan</h3>
                 <div class="mt-4 grid gap-2 text-sm text-slate-600">
                     <a href="{{ route('aspirasi') }}">Aspirasi Mahasiswa</a>
-                    <a href="{{ route('arsip') }}">Arsip Public</a>
+                    <a href="{{ route('arsip') }}">Arsip Dokumen</a>
                     <a href="{{ route('galeri') }}">Galeri Kegiatan</a>
                     <a href="/admin">Login Admin</a>
                 </div>

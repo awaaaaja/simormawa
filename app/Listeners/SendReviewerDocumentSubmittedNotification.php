@@ -10,7 +10,7 @@ class SendReviewerDocumentSubmittedNotification
 {
     public function handle(DocumentSubmitted $event): void
     {
-        User::role(['kemahasiswaan', 'mpm'])
+        User::role(['kemahasiswaan', 'lkpka', 'mpm'])
             ->where('status', true)
             ->get()
             ->each(fn (User $user) => $user->notify(new DocumentSubmittedNotification(

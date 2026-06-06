@@ -132,7 +132,7 @@ class AspirasiResource extends Resource
 
     protected static function viewAnyRoles(): array
     {
-        return ['super_admin', 'kemahasiswaan', 'mpm', 'bem'];
+        return ['super_admin', 'kemahasiswaan', 'lkpka', 'mpm', 'bem'];
     }
 
     protected static function createRoles(): array
@@ -142,7 +142,7 @@ class AspirasiResource extends Resource
 
     protected static function editAllRoles(): array
     {
-        return ['super_admin', 'kemahasiswaan', 'mpm'];
+        return ['super_admin', 'kemahasiswaan', 'lkpka', 'mpm'];
     }
 
     public static function getPages(): array

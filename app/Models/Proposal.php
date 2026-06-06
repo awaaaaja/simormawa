@@ -88,12 +88,12 @@ class Proposal extends Model
 
     public function getDanaDiajukanFormattedAttribute(): string
     {
-        return 'Rp ' . number_format((float) $this->dana_diajukan, 0, ',', '.');
+        return 'Rp '.number_format((float) $this->dana_diajukan, 0, ',', '.');
     }
 
     public function getDanaDisetujuiFormattedAttribute(): string
     {
-        return 'Rp ' . number_format((float) $this->dana_disetujui, 0, ',', '.');
+        return 'Rp '.number_format((float) $this->dana_disetujui, 0, ',', '.');
     }
 
     public function isEditableByOrmawa(): bool
@@ -108,7 +108,7 @@ class Proposal extends Model
 
     public function canBeReviewedBy(User $user): bool
     {
-        return $user->hasAnyRole(['super_admin', 'kemahasiswaan', 'mpm']);
+        return $user->hasAnyRole(['super_admin', 'kemahasiswaan', 'lkpka', 'mpm']);
     }
 
     public function markAsSubmitted(): void
@@ -156,11 +156,11 @@ class Proposal extends Model
 
     private static function generateNomorPengajuan(): string
     {
-        $prefix = 'PROP-' . now()->format('Ym') . '-';
+        $prefix = 'PROP-'.now()->format('Ym').'-';
         $nextNumber = static::query()
             ->where('nomor_pengajuan', 'like', "{$prefix}%")
             ->count() + 1;
 
-        return $prefix . str_pad((string) $nextNumber, 4, '0', STR_PAD_LEFT);
+        return $prefix.str_pad((string) $nextNumber, 4, '0', STR_PAD_LEFT);
     }
 }

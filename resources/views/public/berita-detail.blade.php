@@ -8,7 +8,7 @@
         <div class="mx-auto max-w-7xl px-4 py-14 lg:px-6 lg:py-16">
             <span class="inline-flex rounded-full bg-primary-50 px-4 py-2 text-sm font-black text-primary-700 ring-1 ring-primary-100">{{ $berita->kategori }}</span>
             <h1 class="mt-5 max-w-4xl text-4xl font-black tracking-tight text-navy sm:text-5xl">{{ $berita->judul }}</h1>
-            <p class="mt-5 text-sm font-bold text-slate-500">{{ $berita->published_at?->translatedFormat('d F Y') }} · {{ $berita->penulis?->name ?: 'SIM ORMAWA' }}</p>
+            <p class="mt-5 text-sm font-bold text-slate-500">{{ $berita->published_at?->translatedFormat('d F Y') }} &middot; {{ $berita->penulis?->name ?: 'SIM ORMAWA' }}</p>
         </div>
     </section>
 

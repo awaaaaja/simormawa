@@ -15,7 +15,6 @@ use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
-use Illuminate\Support\HtmlString;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -33,9 +32,10 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->darkMode(false, isForced: true)
-            ->brandName('SIM ORMAWA')
-            ->brandLogo(new HtmlString('<div class="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-600 text-sm font-black text-white shadow-sm">KM</div>'))
-            ->brandLogoHeight('2.25rem')
+            ->brandName('KM Universitas Adzkia')
+            ->brandLogo(asset('assets/brand/km-adzkia/logo-horizontal-transparent.png'))
+            ->brandLogoHeight('2.5rem')
+            ->favicon(asset('assets/brand/km-adzkia/favicon.ico'))
             ->colors([
                 'primary' => Color::hex('#0069d9'),
             ])

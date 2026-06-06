@@ -48,7 +48,7 @@ trait HasSimOrmawaResourceAccess
 
     protected static function viewAnyRoles(): array
     {
-        return ['super_admin', 'kemahasiswaan', 'mpm', 'admin_ormawa'];
+        return ['super_admin', 'kemahasiswaan', 'lkpka', 'mpm', 'admin_ormawa'];
     }
 
     protected static function createRoles(): array
@@ -73,6 +73,6 @@ trait HasSimOrmawaResourceAccess
 
     protected static function isReviewer(?User $user = null): bool
     {
-        return ($user ?? auth()->user())?->hasAnyRole(['super_admin', 'kemahasiswaan', 'mpm']) ?? false;
+        return ($user ?? auth()->user())?->hasAnyRole(['super_admin', 'kemahasiswaan', 'lkpka', 'mpm']) ?? false;
     }
 }

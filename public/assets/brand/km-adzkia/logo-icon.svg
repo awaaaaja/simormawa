@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <title>Logo KM Universitas Adzkia - Vector Simplified</title>
+  <defs>
+    <style>
+      .blue{fill:#002B5B}.red{fill:#B00020}.gold{fill:#C9A227}.none{fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .serif{font-family:Georgia, 'Times New Roman', serif;letter-spacing:10px;fill:#002B5B}
+    </style>
+  </defs>
+  
+  <!-- Islamic arch outline -->
+  <path d="M360 410 C360 270 480 240 600 115 C720 240 840 270 840 410" class="none" stroke="#002B5B" stroke-width="34"/>
+  <!-- inner golden dome -->
+  <path d="M500 430 C500 355 565 355 600 275 C635 355 700 355 700 430" class="none" stroke="#C9A227" stroke-width="28"/>
+  <!-- star -->
+  <path d="M600 180 L620 236 L678 236 L632 270 L650 326 L600 292 L550 326 L568 270 L522 236 L580 236 Z" class="gold"/>
+  <!-- K monogram -->
+  <path d="M270 410 L350 410 L350 760 L270 760 Z M360 585 L555 410 L650 410 L455 595 L660 800 L560 800 Z" class="blue"/>
+  <!-- M monogram -->
+  <path d="M620 800 L620 545 L680 485 L760 570 L850 410 L930 410 L930 760 L850 760 L850 555 L765 700 L680 600 L680 800 Z" class="red"/>
+  <!-- book lines -->
+  <path d="M245 820 C370 760 500 785 600 865 C700 785 830 760 955 820" class="none" stroke="#002B5B" stroke-width="22"/>
+  <path d="M275 780 C410 745 515 770 600 830 C685 770 790 745 925 780" class="none" stroke="#C9A227" stroke-width="18"/>
+  </svg>

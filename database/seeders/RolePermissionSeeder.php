@@ -13,7 +13,7 @@ class RolePermissionSeeder extends Seeder
     {
         app(PermissionRegistrar::class)->forgetCachedPermissions();
 
-        $roles = ['super_admin', 'kemahasiswaan', 'mpm', 'bem', 'admin_ormawa'];
+        $roles = ['super_admin', 'kemahasiswaan', 'lkpka', 'mpm', 'bem', 'admin_ormawa'];
 
         foreach ($roles as $role) {
             Role::findOrCreate($role);
@@ -65,6 +65,8 @@ class RolePermissionSeeder extends Seeder
             'revisi-proposal',
             'lihat-semua-proposal',
         ]);
+
+        Role::findByName('lkpka')->syncPermissions(Role::findByName('kemahasiswaan')->permissions);
 
         Role::findByName('mpm')->syncPermissions([
             'review-proposal',

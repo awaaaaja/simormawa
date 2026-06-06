@@ -145,7 +145,7 @@ class RabResource extends Resource
                 ->columnSpanFull(),
             Placeholder::make('total_anggaran_preview')
                 ->label('Total Anggaran')
-                ->content(fn (Get $get): string => 'Rp ' . number_format(collect($get('items') ?? [])->sum(
+                ->content(fn (Get $get): string => 'Rp '.number_format(collect($get('items') ?? [])->sum(
                     fn (array $item): float => (float) ($item['jumlah'] ?? 0) * (float) ($item['harga_satuan'] ?? 0)
                 ), 0, ',', '.')),
         ]);
@@ -179,7 +179,7 @@ class RabResource extends Resource
 
     protected static function editAllRoles(): array
     {
-        return ['super_admin', 'kemahasiswaan', 'mpm'];
+        return ['super_admin', 'kemahasiswaan', 'lkpka', 'mpm'];
     }
 
     public static function getPages(): array

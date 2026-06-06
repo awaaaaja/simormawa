@@ -2,8 +2,8 @@
 
 namespace App\Filament\Resources\Proposals\Tables;
 
-use App\Models\Proposal;
 use App\Models\Ormawa;
+use App\Models\Proposal;
 use App\Services\ProposalReviewService;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
@@ -12,8 +12,8 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Tables\Columns\TextColumn;
@@ -145,7 +145,7 @@ class ProposalsTable
                             ->label('Catatan Reviewer')
                             ->required(fn (Get $get): bool => in_array($get('status'), ['Revisi', 'Ditolak'], true)),
                     ])
-                    ->visible(fn (Proposal $record): bool => auth()->user()?->hasAnyRole(['super_admin', 'kemahasiswaan', 'mpm'])
+                    ->visible(fn (Proposal $record): bool => auth()->user()?->hasAnyRole(['super_admin', 'kemahasiswaan', 'lkpka', 'mpm'])
                         && in_array($record->status, ['Diajukan', 'Dalam Review'], true))
                     ->action(function (Proposal $record, array $data): void {
                         app(ProposalReviewService::class)->reviewProposal(
@@ -180,7 +180,7 @@ class ProposalsTable
                     ->label('Mulai Review')
                     ->color('info')
                     ->requiresConfirmation()
-                    ->visible(fn (Proposal $record): bool => auth()->user()?->hasAnyRole(['super_admin', 'kemahasiswaan', 'mpm'])
+                    ->visible(fn (Proposal $record): bool => auth()->user()?->hasAnyRole(['super_admin', 'kemahasiswaan', 'lkpka', 'mpm'])
                         && $record->status === 'Diajukan')
                     ->action(function (Proposal $record): void {
                         app(ProposalReviewService::class)->reviewProposal($record, auth()->user(), 'Dalam Review', null);
@@ -202,7 +202,7 @@ class ProposalsTable
                         Textarea::make('catatan_reviewer')
                             ->label('Catatan Reviewer'),
                     ])
-                    ->visible(fn (Proposal $record): bool => auth()->user()?->hasAnyRole(['super_admin', 'kemahasiswaan', 'mpm'])
+                    ->visible(fn (Proposal $record): bool => auth()->user()?->hasAnyRole(['super_admin', 'kemahasiswaan', 'lkpka', 'mpm'])
                         && $record->isWaitingReview())
                     ->action(function (Proposal $record, array $data): void {
                         app(ProposalReviewService::class)->reviewProposal(
@@ -226,7 +226,7 @@ class ProposalsTable
                             ->label('Catatan Revisi')
                             ->required(),
                     ])
-                    ->visible(fn (Proposal $record): bool => auth()->user()?->hasAnyRole(['super_admin', 'kemahasiswaan', 'mpm'])
+                    ->visible(fn (Proposal $record): bool => auth()->user()?->hasAnyRole(['super_admin', 'kemahasiswaan', 'lkpka', 'mpm'])
                         && $record->isWaitingReview())
                     ->action(function (Proposal $record, array $data): void {
                         app(ProposalReviewService::class)->reviewProposal($record, auth()->user(), 'Revisi', $data['catatan_reviewer']);
@@ -244,7 +244,7 @@ class ProposalsTable
                             ->label('Alasan Penolakan')
                             ->required(),
                     ])
-                    ->visible(fn (Proposal $record): bool => auth()->user()?->hasAnyRole(['super_admin', 'kemahasiswaan', 'mpm'])
+                    ->visible(fn (Proposal $record): bool => auth()->user()?->hasAnyRole(['super_admin', 'kemahasiswaan', 'lkpka', 'mpm'])
                         && $record->isWaitingReview())
                     ->action(function (Proposal $record, array $data): void {
                         app(ProposalReviewService::class)->reviewProposal($record, auth()->user(), 'Ditolak', $data['catatan_reviewer']);

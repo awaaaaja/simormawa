@@ -9,7 +9,7 @@ trait HasOrmawaScopeQuery
 {
     public static function scopeEloquentBuilderToUser(Builder $query, User $user): Builder
     {
-        if ($user->hasAnyRole(['super_admin', 'kemahasiswaan', 'mpm'])) {
+        if ($user->hasAnyRole(['super_admin', 'kemahasiswaan', 'lkpka', 'mpm'])) {
             return $query;
         }
 
@@ -22,7 +22,7 @@ trait HasOrmawaScopeQuery
 
     public static function scopeOrmawaRecordToUser(Builder $query, User $user): Builder
     {
-        if ($user->hasAnyRole(['super_admin', 'kemahasiswaan', 'mpm'])) {
+        if ($user->hasAnyRole(['super_admin', 'kemahasiswaan', 'lkpka', 'mpm'])) {
             return $query;
         }
 

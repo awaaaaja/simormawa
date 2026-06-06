@@ -60,7 +60,7 @@
                     <div>
                         <span class="rounded-full bg-primary-50 px-3 py-1 text-xs font-black text-primary-700">{{ $agenda->status }}</span>
                         <h3 class="mt-2 font-black text-navy">{{ $agenda->nama_kegiatan }}</h3>
-                        <p class="mt-1 text-sm text-slate-500">{{ $agenda->ormawa?->nama ?: 'KM Universitas Adzkia' }} · {{ $agenda->lokasi ?: 'Lokasi menyusul' }}</p>
+                        <p class="mt-1 text-sm text-slate-500">{{ $agenda->ormawa?->nama ?: 'KM Universitas Adzkia' }} &middot; {{ $agenda->lokasi ?: 'Lokasi menyusul' }}</p>
                     </div>
                 </div>
             @empty

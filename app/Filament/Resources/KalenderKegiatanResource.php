@@ -145,7 +145,7 @@ class KalenderKegiatanResource extends Resource
 
     protected static function viewAnyRoles(): array
     {
-        return ['super_admin', 'kemahasiswaan', 'mpm', 'bem', 'admin_ormawa'];
+        return ['super_admin', 'kemahasiswaan', 'lkpka', 'mpm', 'bem', 'admin_ormawa'];
     }
 
     protected static function editAllRoles(): array
