@@ -29,6 +29,10 @@ Route::middleware(['auth'])->prefix('export')->group(function (): void {
     Route::get('/ormawa/excel', [ExportController::class, 'exportOrmawaExcel'])->name('export.ormawa.excel');
     Route::get('/program-kerja/pdf', [ExportController::class, 'exportProgramKerjaPdf'])->name('export.program-kerja.pdf');
     Route::get('/rekap/excel', [ExportController::class, 'exportRekapExcel'])->name('export.rekap.excel');
-    Route::get('/proposal/excel', [ExportController::class, 'exportProposalExcel'])->name('export.proposal.excel');
-    Route::get('/proposal/pdf', [ExportController::class, 'exportProposalPdf'])->name('export.proposal.pdf');
+    Route::get('/proposal/excel', [ExportController::class, 'exportProposalExcel'])
+        ->middleware('can:export-proposals')
+        ->name('export.proposal.excel');
+    Route::get('/proposal/pdf', [ExportController::class, 'exportProposalPdf'])
+        ->middleware('can:export-proposals')
+        ->name('export.proposal.pdf');
 });

@@ -19,6 +19,8 @@ class ProposalExport
 
         if ($this->user?->isAdminOrmawa()) {
             $query->where('ormawa_id', $this->user->ormawa_id);
+        } elseif (! $this->user?->hasAnyRole(['super_admin', 'kemahasiswaan', 'lkpka', 'mpm'])) {
+            $query->whereRaw('1 = 0');
         }
 
         return $query;

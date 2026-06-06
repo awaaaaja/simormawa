@@ -10,6 +10,7 @@ use App\Models\Proposal;
 use App\Models\Rab;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Gate;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
@@ -108,6 +109,8 @@ class ExportController extends Controller
 
     public function exportProposalExcel(): mixed
     {
+        Gate::authorize('export-proposals');
+
         $export = new ProposalExport(auth()->user());
         $rows = $export->rows()->toArray();
         $summary = $export->summary();
@@ -152,6 +155,8 @@ class ExportController extends Controller
 
     public function exportProposalPdf(): Response
     {
+        Gate::authorize('export-proposals');
+
         $export = new ProposalExport(auth()->user());
 
         return Pdf::loadView('exports.proposal-pdf', [
