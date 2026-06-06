@@ -19,10 +19,17 @@ class ProposalRabLpjSeeder extends Seeder
 
         ProgramKerja::with('ormawa')->orderBy('id')->get()->each(function (ProgramKerja $programKerja) use ($kemahasiswaan, $mpm): void {
             $isSelesai = $programKerja->status === 'Selesai';
-            $isDisetujui = $programKerja->status !== 'Berjalan';
+            $isRevisionDemo = $programKerja->nama_program === 'Festival Seni Mahasiswa';
+            $isDisetujui = $programKerja->status !== 'Berjalan' && ! $isRevisionDemo;
             $reviewer = $programKerja->ormawa?->jenis_ormawa === 'UKM' ? $mpm : $kemahasiswaan;
             $danaDiajukan = (float) $programKerja->estimasi_anggaran;
             $danaDisetujui = $isDisetujui ? $danaDiajukan * 0.9 : null;
+            $proposalStatus = $isRevisionDemo ? 'Revisi' : ($isDisetujui ? 'Disetujui' : 'Dalam Review');
+            $reviewNote = match (true) {
+                $isRevisionDemo => 'Rincian kebutuhan panggung dan dokumentasi perlu diperjelas.',
+                $isDisetujui => 'Proposal disetujui untuk pelaksanaan sesuai rencana kegiatan.',
+                default => null,
+            };
 
             $proposal = Proposal::create([
                 'program_kerja_id' => $programKerja->id,
@@ -34,13 +41,15 @@ class ProposalRabLpjSeeder extends Seeder
                 'tujuan_kegiatan' => $programKerja->tujuan,
                 'alasan_pengajuan_dana' => 'Dana diajukan untuk mendukung konsumsi peserta, ATK kegiatan, dokumentasi, dan kebutuhan teknis acara.',
                 'file_proposal' => 'proposal/' . str($programKerja->nama_program)->slug() . '.pdf',
-                'status' => $isDisetujui ? 'Disetujui' : 'Dalam Review',
-                'catatan_reviewer' => $isDisetujui ? 'Proposal disetujui untuk pelaksanaan sesuai rencana kegiatan.' : null,
+                'status' => $proposalStatus,
+                'catatan_reviewer' => $reviewNote,
+                'revisi_ke' => $isRevisionDemo ? 1 : 0,
                 'submitted_at' => now()->subDays(12),
                 'reviewed_at' => $reviewer ? now()->subDays(9) : null,
                 'reviewed_by' => $reviewer?->id,
                 'reviewed_by_role' => $reviewer?->roles()->value('name'),
                 'approved_at' => $isDisetujui ? now()->subDays(9) : null,
+                'revision_requested_at' => $isRevisionDemo ? now()->subDays(9) : null,
             ]);
 
             $rab = Rab::create([

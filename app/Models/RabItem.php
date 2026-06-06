@@ -35,6 +35,10 @@ class RabItem extends Model
     protected static function booted(): void
     {
         static::saving(function (RabItem $rabItem): void {
+            if ($rabItem->getConnection()->getDriverName() === 'sqlite') {
+                return;
+            }
+
             $rabItem->total = ((float) $rabItem->jumlah) * ((float) $rabItem->harga_satuan);
         });
     }

@@ -15,13 +15,16 @@ class DatabaseSeeder extends Seeder
             RolePermissionSeeder::class,
             UserSeeder::class,
             OrmawaSeedeer::class,
+            OrmawaStructureSeeder::class,
             PengurusSeeder::class,
             ProgramKerjaSeeder::class,
             ProposalRabLpjSeeder::class,
+            ProposalReviewLogSeeder::class,
             AspirasiSeeder::class,
             BeritaSeeder::class,
             KalenderSeeder::class,
             DokumenSeeder::class,
+            DemoFileSeeder::class,
         ]);
     }
 }
